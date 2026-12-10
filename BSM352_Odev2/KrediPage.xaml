@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev2.KrediPage"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Kredi Hesaplama"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Kredi Türü:" FontAttributes="Bold" />
+            <Picker x:Name="KrediTuruPicker" Title="Kredi türü seçiniz">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>İhtiyaç Kredisi</x:String>
+                        <x:String>Konut Kredisi</x:String>
+                        <x:String>Taşıt Kredisi</x:String>
+                        <x:String>Ticari Kredisi</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Kredi Tutarı (TL):" FontAttributes="Bold" />
+            <Entry x:Name="TutarEntry" Keyboard="Numeric" Placeholder="Örn: 10000" />
+
+            <Label Text="Yıllık Faiz Oranı (%):" FontAttributes="Bold" />
+            <Entry x:Name="FaizEntry" Keyboard="Numeric" Placeholder="Örn: 16.68" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Vade (Ay):" FontAttributes="Bold" VerticalOptions="Center" />
+                <Label x:Name="VadeLabel" Text="12 Ay" FontSize="16" FontAttributes="Bold" TextColor="#2563EB" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Slider x:Name="VadeSlider" Minimum="1" Maximum="120" Value="12" ValueChanged="VadeSlider_ValueChanged" />
+
+            <Button x:Name="HesaplaButton"
+                    Text="Hesapla"
+                    Clicked="HesaplaButton_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="48" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="AylikTaksitLabel" Text="Aylık Taksit: -" FontSize="16" FontAttributes="Bold" />
+                    <Label x:Name="ToplamOdemeLabel" Text="Toplam Ödeme: -" FontSize="16" />
+                    <Label x:Name="ToplamFaizLabel" Text="Toplam Faiz: -" FontSize="16" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
